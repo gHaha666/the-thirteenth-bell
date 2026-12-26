@@ -1,7 +1,9 @@
-# World of Zuul · 校园探险
+# 第十三声铃 · The Thirteenth Bell
 
-[![测试与文档](https://github.com/gHaha666/world-of-zuul-1-template/actions/workflows/test.yml/badge.svg?branch=master)](https://github.com/gHaha666/world-of-zuul-1-template/actions/workflows/test.yml)
-[![代码规范](https://github.com/gHaha666/world-of-zuul-1-template/actions/workflows/linter.yml/badge.svg?branch=master)](https://github.com/gHaha666/world-of-zuul-1-template/actions/workflows/linter.yml)
+基于 World of Zuul 的校园探险游戏。当前可运行版本为 Java 文字版。
+
+[![测试与文档](https://github.com/gHaha666/the-thirteenth-bell/actions/workflows/test.yml/badge.svg?branch=master)](https://github.com/gHaha666/the-thirteenth-bell/actions/workflows/test.yml)
+[![代码规范](https://github.com/gHaha666/the-thirteenth-bell/actions/workflows/linter.yml/badge.svg?branch=master)](https://github.com/gHaha666/the-thirteenth-bell/actions/workflows/linter.yml)
 
 [实践报告](REPORT.md) · [开发计划](docs/PLAN.md) · [原版运行记录](docs/baseline.txt)
 
@@ -13,7 +15,7 @@
 |---|---|
 |结构与功能|[实践报告](REPORT.md) · [重构类图](docs/diagrams/final.mmd) · [校园地图](docs/diagrams/campus.mmd)|
 |运行效果|[终端回放](docs/campus.cast) · [完整输出](docs/day2-output.txt)|
-|质量与过程|[测试源码](test/cn/edu/whut/sept/zuul) · [任务拆分](docs/PLAN.md) · [合并历史](https://github.com/gHaha666/world-of-zuul-1-template/pulls?q=is%3Apr+is%3Amerged) · [版本标签](https://github.com/gHaha666/world-of-zuul-1-template/tags)|
+|质量与过程|[测试源码](test/cn/edu/whut/sept/zuul) · [任务拆分](docs/PLAN.md) · [合并历史](https://github.com/gHaha666/the-thirteenth-bell/pulls?q=is%3Apr+is%3Amerged) · [版本标签](https://github.com/gHaha666/the-thirteenth-bell/tags)|
 
 ## 快速运行
 

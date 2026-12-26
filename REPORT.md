@@ -1,6 +1,6 @@
 # 软件工程实践一 · World of Zuul
 
-[开发计划](docs/PLAN.md) · [原版源码](https://github.com/gHaha666/world-of-zuul-1-template/tree/9c68839/src/cn/edu/whut/sept/zuul/) · [原版试玩](docs/baseline.txt) · [交付版试玩](docs/day2-output.txt) · [代码与测试](#64-最终验收)
+[开发计划](docs/PLAN.md) · [原版源码](https://github.com/gHaha666/the-thirteenth-bell/tree/9c68839/src/cn/edu/whut/sept/zuul/) · [原版试玩](docs/baseline.txt) · [交付版试玩](docs/day2-output.txt) · [代码与测试](#64-最终验收)
 
 ## 1. 项目概述
 
@@ -103,7 +103,7 @@ flowchart LR
 
 原版 Game 的说明在 package 声明之前。把它移到类声明前，包的职责放进 package-info.java。执行 Javadoc 后，在 Game 页面核对类说明，并将私有方法纳入生成范围。
 
-原先 quit 的注释提到再次确认，但方法只检查第二个词。输入 `quit now` 时返回 false，外层循环继续读取下一条命令。修订后的注释解释了这个返回值，测试则在这条命令后输入 help，确认程序确实继续运行。[查看标注改动](https://github.com/gHaha666/world-of-zuul-1-template/commit/f9ff279)
+原先 quit 的注释提到再次确认，但方法只检查第二个词。输入 `quit now` 时返回 false，外层循环继续读取下一条命令。修订后的注释解释了这个返回值，测试则在这条命令后输入 help，确认程序确实继续运行。[查看标注改动](https://github.com/gHaha666/the-thirteenth-bell/commit/f9ff279)
 
 ### 3.2 格式与质量检查
 
@@ -274,11 +274,11 @@ Windows 使用 JDK 12.0.1，GitHub Actions 使用 JDK 17，Maven Wrapper 固定�
 
 ![六个原始类的 JaCoCo 汇总](docs/images/baseline-coverage.png)
 
-[基线测试提交](https://github.com/gHaha666/world-of-zuul-1-template/commit/de6e056) 的 6 个类共覆盖 121/122 行（99.18%）、33/34 个分支（97.06%）。未执行的行来自 Main 的默认构造器，程序直接调用静态入口。另一处在 Game 最后一次判断 quit 的分支。合法词只有三种，未知词已提前返回，排除 help 和 go 后只剩 quit。这也说明词表和分派逻辑存在相互依赖。
+[基线测试提交](https://github.com/gHaha666/the-thirteenth-bell/commit/de6e056) 的 6 个类共覆盖 121/122 行（99.18%）、33/34 个分支（97.06%）。未执行的行来自 Main 的默认构造器，程序直接调用静态入口。另一处在 Game 最后一次判断 quit 的分支。合法词只有三种，未知词已提前返回，排除 help 和 go 后只剩 quit。这也说明词表和分派逻辑存在相互依赖。
 
 测试临时替换系统输入输出并在 finally 中恢复，因此目前需要串行执行。输入流提前结束尚未处理。高覆盖率不能说明这个问题已经解决。
 
-[测试和文档运行](https://github.com/gHaha666/world-of-zuul-1-template/actions/runs/51540966617) · [规范检查](https://github.com/gHaha666/world-of-zuul-1-template/actions/runs/51540966623)
+[测试和文档运行](https://github.com/gHaha666/the-thirteenth-bell/actions/runs/51540966617) · [规范检查](https://github.com/gHaha666/the-thirteenth-bell/actions/runs/51540966623)
 
 ### 6.3 四项功能扩充后的第一次回归
 
@@ -288,7 +288,7 @@ JaCoCo 统计本地版本 3e177f4 的行覆盖率为 213/224（95.09%），分�
 
 ### 6.4 最终验收
 
-[版本 80dd2cb](https://github.com/gHaha666/world-of-zuul-1-template/tree/80dd2cb) 的 8 个测试类共执行 **53 项测试，失败、错误、跳过均为 0**。
+[版本 80dd2cb](https://github.com/gHaha666/the-thirteenth-bell/tree/80dd2cb) 的 8 个测试类共执行 **53 项测试，失败、错误、跳过均为 0**。
 
 |测试类|通过数|检查重点|
 |---|---:|---|
@@ -323,26 +323,26 @@ JaCoCo 统计本地版本 3e177f4 的行覆盖率为 213/224（95.09%），分�
 
 ### 6.6 自动检查与排错
 
-[Checkstyle](https://github.com/gHaha666/world-of-zuul-1-template/actions/runs/51786899571) 检查 src 和 test，违规为 0。[测试与文档](https://github.com/gHaha666/world-of-zuul-1-template/actions/runs/51786899614) 在 JDK 17 上运行 Maven，确认 Surefire、JaCoCo 和 Javadoc 结果存在后上传。下图为 GitHub Actions 接口返回的主分支记录。
+[Checkstyle](https://github.com/gHaha666/the-thirteenth-bell/actions/runs/51786899571) 检查 src 和 test，违规为 0。[测试与文档](https://github.com/gHaha666/the-thirteenth-bell/actions/runs/51786899614) 在 JDK 17 上运行 Maven，确认 Surefire、JaCoCo 和 Javadoc 结果存在后上传。下图为 GitHub Actions 接口返回的主分支记录。
 
 ![工作流查询结果](docs/images/ci-results.png)
 
-重构时 17 个测试通过，但线上文档生成仍失败。对照[失败日志](https://github.com/gHaha666/world-of-zuul-1-template/actions/runs/51784948572)和本地 JDK 12 输出后，发现 JDK 17 报告了私有字段缺少注释。[补充说明](https://github.com/gHaha666/world-of-zuul-1-template/commit/1298423) 后在同一 PR 复测，没有放宽文档检查。另一次下载 Maven 失败发生在测试前，线上改用预装 Maven，本地保留 Wrapper。这两个问题分别发生在测试后和测试前，需要根据日志定位具体步骤。
+重构时 17 个测试通过，但线上文档生成仍失败。对照[失败日志](https://github.com/gHaha666/the-thirteenth-bell/actions/runs/51784948572)和本地 JDK 12 输出后，发现 JDK 17 报告了私有字段缺少注释。[补充说明](https://github.com/gHaha666/the-thirteenth-bell/commit/1298423) 后在同一 PR 复测，没有放宽文档检查。另一次下载 Maven 失败发生在测试前，线上改用预装 Maven，本地保留 Wrapper。这两个问题分别发生在测试后和测试前，需要根据日志定位具体步骤。
 
 ## 7. 个人软件过程
 
-12 月 24 日先合并[源码分析与地图](https://github.com/gHaha666/world-of-zuul-1-template/pull/13)，再通过[第二次变更](https://github.com/gHaha666/world-of-zuul-1-template/pull/14)整理注释、构建和测试。计划工时、问题与任务链接见[开发记录](docs/PLAN.md)。
+12 月 24 日先合并[源码分析与地图](https://github.com/gHaha666/the-thirteenth-bell/pull/13)，再通过[第二次变更](https://github.com/gHaha666/the-thirteenth-bell/pull/14)整理注释、构建和测试。计划工时、问题与任务链接见[开发记录](docs/PLAN.md)。
 
 ### 7.1 任务和版本演进
 
 |阶段|任务|合并记录|可核查的变化|
 |---|---|---|---|
-|理解与规范|1～5|[#13](https://github.com/gHaha666/world-of-zuul-1-template/pull/13)、[#14](https://github.com/gHaha666/world-of-zuul-1-template/pull/14)|[v0.1-baseline](https://github.com/gHaha666/world-of-zuul-1-template/tree/v0.1-baseline) 固定原版行为|
-|设计改进|6|[#15](https://github.com/gHaha666/world-of-zuul-1-template/pull/15)|[v0.2-refactor](https://github.com/gHaha666/world-of-zuul-1-template/tree/v0.2-refactor) 分离解析和执行|
-|观察与移动|7～8|[#16](https://github.com/gHaha666/world-of-zuul-1-template/pull/16)、[#17](https://github.com/gHaha666/world-of-zuul-1-template/pull/17)|房间物品、历史及传送|
-|负重与饼干|9|[#18](https://github.com/gHaha666/world-of-zuul-1-template/pull/18)|转移、扩容及试玩脚本|
-|复测与自动化|10～11|[#19](https://github.com/gHaha666/world-of-zuul-1-template/pull/19)|[入口及冲突测试](https://github.com/gHaha666/world-of-zuul-1-template/commit/10a5e37)、[检查报告产物](https://github.com/gHaha666/world-of-zuul-1-template/commit/91a0113)|
-|报告与交付|12|[报告分支记录](https://github.com/gHaha666/world-of-zuul-1-template/pulls?q=is%3Apr+head%3Adocs%2Ffinal-report)|以 v1.0-final 标记本次课程交付|
+|理解与规范|1～5|[#13](https://github.com/gHaha666/the-thirteenth-bell/pull/13)、[#14](https://github.com/gHaha666/the-thirteenth-bell/pull/14)|[v0.1-baseline](https://github.com/gHaha666/the-thirteenth-bell/tree/v0.1-baseline) 固定原版行为|
+|设计改进|6|[#15](https://github.com/gHaha666/the-thirteenth-bell/pull/15)|[v0.2-refactor](https://github.com/gHaha666/the-thirteenth-bell/tree/v0.2-refactor) 分离解析和执行|
+|观察与移动|7～8|[#16](https://github.com/gHaha666/the-thirteenth-bell/pull/16)、[#17](https://github.com/gHaha666/the-thirteenth-bell/pull/17)|房间物品、历史及传送|
+|负重与饼干|9|[#18](https://github.com/gHaha666/the-thirteenth-bell/pull/18)|转移、扩容及试玩脚本|
+|复测与自动化|10～11|[#19](https://github.com/gHaha666/the-thirteenth-bell/pull/19)|[入口及冲突测试](https://github.com/gHaha666/the-thirteenth-bell/commit/10a5e37)、[检查报告产物](https://github.com/gHaha666/the-thirteenth-bell/commit/91a0113)|
+|报告与交付|12|[报告分支记录](https://github.com/gHaha666/the-thirteenth-bell/pulls?q=is%3Apr+head%3Adocs%2Ffinal-report)|以 v1.0-final 标记本次课程交付|
 
 ### 7.2 计划和实际进度
 
@@ -364,5 +364,5 @@ JaCoCo 统计本地版本 3e177f4 的行覆盖率为 213/224（95.09%），分�
 
 ## 9. 参考资料
 
-- [原始仓库任务说明](https://github.com/gHaha666/world-of-zuul-1-template/blob/9c68839/README.md)
+- [原始仓库任务说明](https://github.com/gHaha666/the-thirteenth-bell/blob/9c68839/README.md)
 - 课程资料《c7-样例工程结构基本说明》第 7 章，重点参考类之间的耦合、责任驱动设计、重构与测试。
