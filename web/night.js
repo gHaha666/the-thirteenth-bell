@@ -226,6 +226,38 @@ function trackRow(title, s) {
     "</div>"
   );
 }
+function campusMap() {
+  const routes = [
+    ["snow", "lab", "theater"],
+    ["cafe", "hall", "archive"],
+    ["gate", "platform"],
+  ];
+  return (
+    '<div class="routes">' +
+    routes
+      .map(
+        (route, i) =>
+          "<small>0" +
+          (i + 1) +
+          "　" +
+          chapter[i + 1] +
+          "</small><ol>" +
+          route
+            .map(
+              (room) =>
+                "<li " +
+                (room === state.place ? 'aria-current="location"' : "") +
+                ">" +
+                rooms[room] +
+                "</li>",
+            )
+            .join("") +
+          "</ol>",
+      )
+      .join("") +
+    "</div>"
+  );
+}
 function render() {
   const { place, ch, rec, tape, track, end, actions, note } = state;
   document.body.classList.add("playing");
@@ -437,7 +469,8 @@ function ui(id) {
     case "map":
       popup(
         "校园手绘图",
-        `<p>校门 → 实验室 → 放映室</p><p>咖啡馆 → 雨廊 → 档案室</p><p>检票口 → 站台</p><p>所在位置　${rooms[state.place]}<br>每条箭头表示一次移动。回到同步点会重置本轮拍数。</p>` +
+        campusMap() +
+          `<p>所在位置　${rooms[state.place]}<br>沿线移动一站耗一拍。回到同步点会重置本轮拍数。</p>` +
           btn("guide", "查看规则"),
       );
       break;
