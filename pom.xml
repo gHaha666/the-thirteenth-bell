@@ -3,7 +3,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>cn.edu.whut.sept</groupId>
   <artifactId>zuul</artifactId>
-  <version>0.1-SNAPSHOT</version>
+  <version>2.0.0</version>
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
@@ -18,9 +18,20 @@
     </dependency>
   </dependencies>
   <build>
+    <finalName>bell</finalName>
+    <resources>
+      <resource><directory>web</directory><targetPath>web</targetPath></resource>
+    </resources>
     <sourceDirectory>src</sourceDirectory>
     <testSourceDirectory>test</testSourceDirectory>
     <plugins>
+      <plugin>
+        <artifactId>maven-jar-plugin</artifactId>
+        <version>3.4.1</version>
+        <configuration>
+          <archive><manifest><mainClass>cn.edu.whut.sept.zuul.Night</mainClass></manifest></archive>
+        </configuration>
+      </plugin>
       <plugin>
         <artifactId>maven-compiler-plugin</artifactId>
         <version>3.13.0</version>
