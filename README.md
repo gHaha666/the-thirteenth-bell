@@ -1,13 +1,27 @@
 # 第十三声铃 · The Thirteenth Bell
 
-基于 World of Zuul 的校园探险游戏。当前可运行版本为 Java 文字版。
+23:47，校园的钟停了。你只有六拍时间，得让过去的自己留在实验室拉住电闸，才能在另一间屋子里看清失踪者的脸。
+
+**[下载 2.0 游戏包](https://github.com/gHaha666/the-thirteenth-bell/releases/download/v2.0.0/bell.jar)** · [图形版实践报告与试玩指南](docs/V2.md) · [迭代设计](docs/Zuul-2.0-迭代设计.md)
+
+![雪夜标题画面](docs/images/bell-title.png)
+
+## 开始游戏
+
+安装 Java 11 或以上版本，在下载目录运行 `java -jar bell.jar`。浏览器会打开[本机游戏](http://127.0.0.1:18747/)。保留终端窗口，结束时按 Ctrl+C。游戏资源随包提供，运行时无需联网。
+
+从源码启动可在 Windows 双击 `play.cmd`，或使用 JDK 执行 `./mvnw package` 后运行 `java -jar target/bell.jar`。首次构建需要下载依赖。
+
+选择「新的旅程」，移动灯光找出票根。点击场景标记或底部操作。遇到机关时，录制一段动作并回卷，再观察两条时间线。进度保存在当前浏览器。「经典模式」可直接体验原有英文命令。
+
+![实验室的两条时间线](docs/images/bell-lab.png)
 
 [![测试与文档](https://github.com/gHaha666/the-thirteenth-bell/actions/workflows/test.yml/badge.svg?branch=master)](https://github.com/gHaha666/the-thirteenth-bell/actions/workflows/test.yml)
 [![代码规范](https://github.com/gHaha666/the-thirteenth-bell/actions/workflows/linter.yml/badge.svg?branch=master)](https://github.com/gHaha666/the-thirteenth-bell/actions/workflows/linter.yml)
 
 [实践报告](REPORT.md) · [开发计划](docs/PLAN.md) · [原版运行记录](docs/baseline.txt)
 
-## 交付版导览
+## 经典文字版导览
 
 从校门出发，拿上工具和书去办公室，或走进实验室南侧的传送室。游戏包含五个普通房间、一个传送入口和九个命令。
 
@@ -17,7 +31,7 @@
 |运行效果|[终端回放](docs/campus.cast) · [完整输出](docs/day2-output.txt)|
 |质量与过程|[测试源码](test/cn/edu/whut/sept/zuul) · [任务拆分](docs/PLAN.md) · [合并历史](https://github.com/gHaha666/the-thirteenth-bell/pulls?q=is%3Apr+is%3Amerged) · [版本标签](https://github.com/gHaha666/the-thirteenth-bell/tags)|
 
-## 快速运行
+## 经典文字版运行
 
 从校门输入 `go south` 到实验室，试试 `take Tool Kit` 和 `take book`。这时背包刚好满载，再取钥匙会被拒绝。去普通房间找一块随机出现的饼干，或者先放下物品。
 

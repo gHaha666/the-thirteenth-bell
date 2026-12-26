@@ -1,5 +1,18 @@
 # 校园探险游戏开发记录
 
+## 第二轮迭代
+
+|任务|实现与验收|
+|---|---|
+|#22 规则与输入分离|[PR 26](https://github.com/gHaha666/the-thirteenth-bell/pull/26) 提取 GameSession，保留终端输入输出|
+|#23 回声规则|[PR 27](https://github.com/gHaha666/the-thirteenth-bell/pull/27) 同一状态机处理三章、两种双镜解法及三个结局|
+|#24 浏览器交互|[PR 28](https://github.com/gHaha666/the-thirteenth-bell/pull/28) 本地服务、场景、音效、时间线和存档|
+|[#25 发布验收](https://github.com/gHaha666/the-thirteenth-bell/issues/25)|[浏览器测试](../e2e/story.cjs) 与[图形版报告](V2.md)|
+
+设计稿中的工时为估计。第二章规则随状态机一起实现，未单独发布 v1.4。
+
+## 第一轮迭代
+
 [原始版本](https://github.com/gHaha666/the-thirteenth-bell/tree/9c68839) · [实践报告](../REPORT.md) · [合并记录](https://github.com/gHaha666/the-thirteenth-bell/pulls?q=is%3Apr)
 
 12 月 24 日先确定原版行为，再完成标注和回归测试。25 日先重构三个旧命令，再加入物品、回退、传送和负重。26 日集中验证联动、复查检查结果并从新目录试玩。预计分别用 6.5、8.5、7 小时，实际工时只按计时记录填写，未计时用「—」表示。
