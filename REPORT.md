@@ -1,5 +1,7 @@
 # 软件工程实践一 · World of Zuul
 
+**[2.0 图形版补充报告](docs/V2.md)** 包含最新架构、谜题状态图、双路线验收和运行方式。下文保留文字版交付时的测试与覆盖率数据。
+
 [开发计划](docs/PLAN.md) · [原版源码](https://github.com/gHaha666/the-thirteenth-bell/tree/9c68839/src/cn/edu/whut/sept/zuul/) · [原版试玩](docs/baseline.txt) · [交付版试玩](docs/day2-output.txt) · [代码与测试](#64-最终验收)
 
 ## 1. 项目概述

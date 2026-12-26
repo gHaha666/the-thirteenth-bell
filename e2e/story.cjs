@@ -1,0 +1,119 @@
+const { chromium } = require("playwright-core");
+const assert = require("node:assert/strict");
+(async () => {
+  const browser = await chromium.launch({ channel: "chrome", headless: true });
+  try {
+    const page = await browser.newPage({
+      viewport: { width: 1366, height: 768 },
+    });
+    page.setDefaultTimeout(20000);
+    const errors = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    const snap = async (name) =>
+      page.screenshot({ timeout: 60000, path: "target" + "/" + name + ".png" });
+    const ui = (x) => page.locator('[data-ui="' + x + '"]').click();
+    const act = async (a) => {
+      await page.waitForFunction(() => !busy);
+      await page
+        .locator('[data-act="' + a + '"]')
+        .first()
+        .click();
+      await page.waitForFunction(() => !busy);
+    };
+    const seq = async (s) => {
+      for (const a of s.split(" ")) await act(a);
+    };
+    const dial = async (a, x) => {
+      await act(a);
+      await page.locator("#angle").fill(x);
+      await page.locator("#ok").click();
+      await page.waitForFunction(() => !busy);
+    };
+    const solve = async (a, x) => {
+      await act(a);
+      await page.locator("#solve input").fill(x);
+      await page.locator("#solve button").click();
+      await page.waitForFunction(() => !busy);
+    };
+    const end = async (name) =>
+      page.getByRole("heading", { name, exact: true }).waitFor();
+    await page.goto("http://127.0.0.1:18747/");
+    await end("第十三声铃");
+    await page.waitForTimeout(900);
+    await snap("bell-title");
+    await ui("classic");
+    await page
+      .locator("pre")
+      .getByText(/outside/)
+      .waitFor();
+    await ui("close");
+    await ui("start");
+    await end("积雪校门");
+    await dial("photo", "73");
+    await seq("tools record hold hold hold rewind");
+    await snap("bell-lab");
+    await ui("map");
+    await page.locator('[aria-current="location"]').waitFor();
+    assert.equal(
+      await page.locator('[aria-current="location"]').innerText(),
+      "物理实验室",
+    );
+    await ui("close");
+    await page.reload();
+    await ui("resume");
+    await end("物理实验室");
+    await act("theater");
+    await dial("lens", "135");
+    await act("freeze");
+    await end("校园咖啡馆");
+    await solve("drawer", "13");
+    await seq("repair hall archive");
+    await dial("mirror", "45");
+    await act("open");
+    await end("检票口");
+    await solve("safe", "2347");
+    await act("deduce");
+    await ui("right");
+    await solve("name", "林澈");
+    await end("散场");
+    await seq("again wait wait wait stay");
+    await ui("accept-stay");
+    await end("值夜人");
+    await seq(
+      "again record wait wait wait hold rewind platform wait wait board",
+    );
+    await ui("accept-board");
+    await end("末班车");
+    await page.setViewportSize({ width: 390, height: 844 });
+    await act("again");
+    await snap("bell-mobile");
+    await ui("home");
+    await snap("bell-title-mobile");
+    assert.equal(
+      await page.evaluate(() => document.body.scrollWidth <= innerWidth),
+      true,
+    );
+    await ui("start");
+    await ui("new");
+    await end("积雪校门");
+    await dial("photo", "73");
+    await seq("record hold hold hold rewind theater");
+    await dial("lens", "135");
+    await act("freeze");
+    await seq("record wait wait hold hold rewind");
+    await page.reload();
+    await ui("resume");
+    await end("校园咖啡馆");
+    await seq("hall archive");
+    await dial("mirror", "45");
+    await act("open");
+    await end("检票口");
+    assert.deepEqual(errors, []);
+    console.log("Verified classic, save/load and 3 endings");
+  } finally {
+    await browser.close();
+  }
+})().catch((e) => {
+  console.error(e);
+  process.exitCode = 1;
+});

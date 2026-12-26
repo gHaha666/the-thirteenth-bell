@@ -627,3 +627,50 @@ body.reduced * {
   animation: none;
   transition: none;
 }
+.routes {
+  background:
+    repeating-linear-gradient(0deg, transparent 0 19px, #89d2cd10 19px 20px),
+    repeating-linear-gradient(90deg, transparent 0 19px, #89d2cd10 19px 20px);
+  padding: 10px 0;
+}
+.routes ol {
+  display: flex;
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 22px;
+}
+.routes li {
+  position: relative;
+  flex: 1;
+  text-align: center;
+  font-size: clamp(12px, 3.5vw, 15px);
+  color: #b7cad3;
+}
+.routes li:not(:last-child)::after {
+  content: "";
+  height: 1px;
+  background: #89aaa9;
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  width: 100%;
+}
+.routes li::before {
+  content: "";
+  display: block;
+  position: relative;
+  z-index: 1;
+  width: 11px;
+  height: 11px;
+  background: #132737;
+  border: 1px solid currentColor;
+  transform: rotate(45deg);
+  margin: 0 auto 10px;
+}
+.routes [aria-current] {
+  color: #ffda93;
+}
+.routes [aria-current]::before {
+  background: currentColor;
+  box-shadow: 0 0 14px currentColor;
+}

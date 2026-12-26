@@ -19,6 +19,15 @@ jobs:
           java-version: '17'
           cache: maven
       - run: mvn -B -ntp clean verify javadoc:javadoc
+      - run: node --check web/night.js
+      - name: Play both mirror routes and all endings in Chrome
+        run: |
+          npm install --prefix e2e --no-save --ignore-scripts playwright-core@1.52.0
+          java -jar target/bell.jar --quiet >target/game.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid"' EXIT
+          curl --retry 8 --retry-connrefused -fsS http://127.0.0.1:18747/ -o /dev/null
+          node e2e/story.cjs
       - name: Verify test and documentation reports
         run: |
           test -s target/site/jacoco/index.html
@@ -30,6 +39,9 @@ jobs:
           if-no-files-found: error
           name: verification
           path: |
+            target/bell.jar
+            target/bell-*.png
+            target/game.log
             target/surefire-reports/
             target/site/jacoco/
             target/reports/apidocs/
