@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>第十三声铃 · The Thirteenth Bell</title>
+    <link rel="stylesheet" href="night.css" />
+    <script defer src="night.js"></script>
+  </head>
+  <body>
+    <div id="scenery" aria-hidden="true"><div id="sky"></div></div>
+    <canvas id="dust" aria-hidden="true"></canvas>
+    <div class="veil"></div>
+    <header>
+      <div id="clock">
+        <span class="dial"></span>
+        <div>23:47<small>十二月 · 雪夜</small></div>
+      </div>
+      <nav>
+        <button id="audio" aria-label="切换音效">音效 · 开</button
+        ><button data-ui="settings">设置</button>
+      </nav>
+    </header>
+    <main id="game"></main>
+    <dialog id="box" aria-labelledby="heading">
+      <button class="close" data-ui="close" aria-label="关闭">×</button>
+      <div id="sheet"></div>
+    </dialog>
+    <div id="toast" role="status"></div>
+  </body>
+</html>

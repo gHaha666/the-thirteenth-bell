@@ -34,7 +34,8 @@ public final class Night {
         server.start();
         URI uri = URI.create("http://127.0.0.1:18747/");
         System.out.println("The Thirteenth Bell  " + uri + "   Ctrl+C to stop");
-        if (args.length == 0 && Desktop.isDesktopSupported() && Desktop.getDesktop().isSupported(Desktop.Action.BROWSE)) {
+        if (args.length == 0 && Desktop.isDesktopSupported()
+                && Desktop.getDesktop().isSupported(Desktop.Action.BROWSE)) {
             Desktop.getDesktop().browse(uri);
         }
     }
