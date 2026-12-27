@@ -287,7 +287,8 @@ function render() {
     hot = actions.find((a) => !["wait", "retry"].includes(a));
   const deckButtons = ["record", "retry", "wait", "undo", "rewind", "cancel"];
   game.innerHTML = `<div class="scene"><div class="location"><small>第${["", "一", "二", "三"][ch]}章　 /　 ${chapter[ch]}</small>
-  <h2>${rooms[place]}</h2><p>${rec ? "正在录制，回卷后再去另一端操作。" : tasks[place]}</p></div>
+  <h2>${rooms[place]}</h2><p>${rec ? "正在录制，回卷后再去另一端操作。" : tasks[place]}</p>
+  ${place === "snow" ? '<aside class="letter"><small>毕业十年后　·　未署名的信</small><p>“还记得毕业那天，坐在你旁边的人吗？”</p><p>我翻出毕业照。身旁只剩一把空椅子。可我记得，那天有人把一张车票塞进了我手里。</p><p>我连夜赶回母校。门卫室还亮着灯，桌上压着同一张照片。</p></aside>' : ""}</div>
   ${hot ? act(hot, "hot", "--hx:" + spot[1] + "%;--hy:" + spot[2] + "%") : ""}
   <section class="controls"><div><p class="note" role="status">${note}</p>
   <div class="row actions">${actions
@@ -320,13 +321,16 @@ function dial(a) {
   const adjust = () => {
     let x = Number($("angle").value),
       diff = Math.abs(x - goal);
-    if (photo) $("mark").style.opacity = Math.max(0, 1 - diff / 18);
+    if (photo) {
+      $("mark").style.opacity = Math.max(0, 1 - diff / 18);
+      $("mark").parentElement.style.setProperty("--lamp", x + "%");
+    }
     else document.querySelector(".lens").style.setProperty("--a", x + "deg");
     $("ok").disabled = diff > (photo ? 6 : 0);
     $("val").textContent = photo
       ? $("ok").disabled
         ? "光斑位置 " + x + "%"
-        : "座位号显影了"
+        : "13 号。票背写着：去实验室，给隔壁的放映机通电。"
       : x + "°";
   };
   $("angle").oninput = adjust;

@@ -454,6 +454,7 @@ pre {
   color: var(--cyan);
 }
 .photo {
+  position: relative;
   height: 200px;
   background: url(campus.png) center/cover;
   filter: sepia(0.6);
@@ -463,6 +464,9 @@ pre {
   box-shadow: 0 7px 25px #000a;
 }
 .photo strong {
+  position:absolute;
+  left:73%;
+  transform:translateX(-50%);
   font: 32px Georgia;
   background: #100d09aa;
   padding: 5px 14px;
@@ -673,4 +677,12 @@ body.reduced * {
 .routes [aria-current]::before {
   background: currentColor;
   box-shadow: 0 0 14px currentColor;
+}
+.letter{max-width:min(420px,48vw);border-left:2px solid var(--gold);padding:14px 18px;background:linear-gradient(100deg,#03111bef,#07132192);margin-top:18px}
+.letter p{font:16px/1.7 var(--serif);margin-top:9px}
+.photo::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--lamp) 50%,#ffe2a549 8%,#090804cb 33%);}
+@media(max-width:850px){
+ .letter{max-width:100%;margin-top:10px;padding:10px 14px}
+ .letter p{font-size:14px;margin-top:4px}
+ .scene:has(.letter) .hot{position:static;transform:none;margin-top:12px}
 }
