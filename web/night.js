@@ -258,6 +258,41 @@ function campusMap() {
     "</div>"
   );
 }
+// 只提示下一步，不替玩家执行动作，也允许尝试其他拍序。
+function firstLesson({place,rec,tape,track,actions}) {
+  const i = track.length;
+  if (rec) {
+    if (track.slice(1,3).includes("0")) return ["undo","第二、三拍都得拉住电闸。撤回到等待之前，再拉闸。"];
+    if (i >= 3) return ["rewind","录好了。点「回卷」，让过去的你留下拉闸。"];
+    return ["hold", i ? "再拉 "+(3-i)+" 拍。每点一次就记下一拍，不用长按。" : "先点三次「拉闸一拍」。走到隔壁、校准、定格各用一拍。"];
+  }
+  if (place==="lab") {
+    if (!tape) return ["record","电闸一松手就断电。点「录制回声」，让过去的你帮忙。"];
+    if (tape.slice(i+1,i+3)==="11") return ["theater","过去的你会照着录音行动。现在去隔壁，别再录一次。"];
+    if (i) return ["retry","已经错过出发的拍子。点「回同步点」从第一拍重试。"];
+    return ["record","去隔壁要一拍，接着需要两拍电。重新录制，连续拉闸三次。"];
+  }
+  if (track.endsWith("X")) return ["retry","第 "+i+" 拍同步失败。回同步点后检查第二、三拍，校准后马上定格。"];
+  if (actions.includes("freeze") && track.endsWith("A") && tape[i]==="1") return ["freeze","镜片已对准。趁电闸还拉着，马上定格影像。"];
+  if (actions.includes("lens") && tape.slice(i,i+2)==="11") return ["lens","灯亮了！先校准镜片，下一拍马上定格。"];
+  return ["retry", !tape ? "放映机没电。回同步点，在实验室录下拉闸的动作。" : "第 "+i+" 拍后无法连续完成校准和定格。回同步点，检查录音或出发时间。"];
+}
+function echoView(active) {
+  const {rec,track,tape}=state;
+  const beat=rec ? track.length : track.length+1;
+  if (beat>6) return "";
+  const label=rec ? "正在录制" : "过去的我";
+  const move=active?"拉住电闸":(rec?track.at(-1):tape[beat-1])==="0"?"等待":"松开电闸";
+  return `<aside class="echo-view ${active?"powered":""}" aria-live="polite">
+    <svg viewBox="0 0 124 86" aria-hidden="true">
+      <path d="M6 78H118M92 18V5H120" opacity=".45"/>
+      <rect x="81" y="18" width="24" height="50" rx="3"/>
+      <circle cx="93" cy="27" r="3" class="lamp"/>
+      <circle cx="38" cy="21" r="10" fill="currentColor" opacity=".7"/>
+      <path d="M18 77L22 46Q38 24 52 46L55 77Z" fill="currentColor" opacity=".28"/>
+      <path d="M48 44L64 ${active?62:46}L77 ${active?56:34}L93 45" stroke-width="5"/>
+    </svg><div><small>${label} · 实验室</small>${beat?"第 "+beat+" 拍　"+move:"准备拉闸"}</div></aside>`;
+}
 function render() {
   const { place, ch, rec, tape, track, end, actions, note } = state;
   document.body.classList.add("playing");
@@ -283,6 +318,8 @@ function render() {
     platform: ["board", 69, 42],
   }[place];
   let hot = rec ? "hold" : spot[0];
+  const lesson = ["lab","theater"].includes(place) ? firstLesson(state) : null;
+  if (lesson) hot = lesson[0];
   if (!actions.includes(hot))
     hot = actions.find((a) => !["wait", "retry"].includes(a));
   const deckButtons = ["record", "retry", "wait", "undo", "rewind", "cancel"];
@@ -290,7 +327,8 @@ function render() {
   <h2>${rooms[place]}</h2><p>${rec ? "正在录制，回卷后再去另一端操作。" : tasks[place]}</p>
   ${place === "snow" ? '<aside class="letter"><small>毕业十年后　·　未署名的信</small><p>“还记得毕业那天，坐在你旁边的人吗？”</p><p>我翻出毕业照。身旁只剩一把空椅子。可我记得，那天有人把一张车票塞进了我手里。</p><p>我连夜赶回母校。门卫室还亮着灯，桌上压着同一张照片。</p></aside>' : ""}</div>
   ${hot ? act(hot, "hot", "--hx:" + spot[1] + "%;--hy:" + spot[2] + "%") : ""}
-  <section class="controls"><div><p class="note" role="status">${note}</p>
+  ${lesson && (rec || tape) ? echoView(active) : ""}
+  <section class="controls"><div><p class="note" role="status">${lesson ? lesson[1] : note}</p>
   <div class="row actions">${actions
     .filter((a) => !deckButtons.includes(a))
     .map((a) => act(a))
