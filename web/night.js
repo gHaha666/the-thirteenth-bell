@@ -6,6 +6,8 @@ const game = $("game"),
 const key = "bell.story.2",
   prefs = "bell.settings.2";
 let settings = {
+  music: true,
+  volume: 60,
   sound: true,
   quality: 2,
   reduce: matchMedia("(prefers-reduced-motion: reduce)").matches,
@@ -38,9 +40,29 @@ function notify(message) {
   timer = setTimeout(() => ($("toast").textContent = ""), 3400);
 }
 function apply() {
+  $("music").textContent =
+    "音乐 · " + (settings.music && settings.volume ? "开" : "关");
+  $("music").setAttribute(
+    "aria-pressed",
+    String(!!(settings.music && settings.volume)),
+  );
   document.body.classList.toggle("reduced", settings.reduce);
   $("audio").textContent = "音效 · " + (settings.sound ? "开" : "关");
 }
+// 浏览器需要一次主动点击，不能在加载标题画面时直接播放。
+function playScore() {
+  const score = $("score");
+  score.volume = settings.volume / 100;
+  if (!settings.music || !settings.volume || document.hidden) score.pause();
+  else if (score.paused)
+    score.play().catch((error) => {
+      if (error.name !== "AbortError")
+        notify("音乐暂时无法播放，点音乐按钮重试");
+    });
+}
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden || navigator.userActivation?.hasBeenActive) playScore();
+});
 function ring(freq = 650, d = 0.18) {
   if (!settings.sound || !window.AudioContext) return;
   audio ||= new AudioContext();
@@ -259,39 +281,64 @@ function campusMap() {
   );
 }
 // 只提示下一步，不替玩家执行动作，也允许尝试其他拍序。
-function firstLesson({place,rec,tape,track,actions}) {
+function firstLesson({ place, rec, tape, track, actions }) {
   const i = track.length;
   if (rec) {
-    if (track.slice(1,3).includes("0")) return ["undo","第二、三拍都得拉住电闸。撤回到等待之前，再拉闸。"];
-    if (i >= 3) return ["rewind","录好了。点「回卷」，让过去的你留下拉闸。"];
-    return ["hold", i ? "再拉 "+(3-i)+" 拍。每点一次就记下一拍，不用长按。" : "先点三次「拉闸一拍」。走到隔壁、校准、定格各用一拍。"];
+    if (track.slice(1, 3).includes("0"))
+      return ["undo", "第二、三拍都得拉住电闸。撤回到等待之前，再拉闸。"];
+    if (i >= 3) return ["rewind", "录好了。点「回卷」，让过去的你留下拉闸。"];
+    return [
+      "hold",
+      i
+        ? "再拉 " + (3 - i) + " 拍。每点一次就记下一拍，不用长按。"
+        : "先点三次「拉闸一拍」。走到隔壁、校准、定格各用一拍。",
+    ];
   }
-  if (place==="lab") {
-    if (!tape) return ["record","电闸一松手就断电。点「录制回声」，让过去的你帮忙。"];
-    if (tape.slice(i+1,i+3)==="11") return ["theater","过去的你会照着录音行动。现在去隔壁，别再录一次。"];
-    if (i) return ["retry","已经错过出发的拍子。点「回同步点」从第一拍重试。"];
-    return ["record","去隔壁要一拍，接着需要两拍电。重新录制，连续拉闸三次。"];
+  if (place === "lab") {
+    if (!tape)
+      return ["record", "电闸一松手就断电。点「录制回声」，让过去的你帮忙。"];
+    if (tape.slice(i + 1, i + 3) === "11")
+      return ["theater", "过去的你会照着录音行动。现在去隔壁，别再录一次。"];
+    if (i) return ["retry", "已经错过出发的拍子。点「回同步点」从第一拍重试。"];
+    return ["record", "去隔壁要一拍，接着需要两拍电。重新录制，连续拉闸三次。"];
   }
-  if (track.endsWith("X")) return ["retry","第 "+i+" 拍同步失败。回同步点后检查第二、三拍，校准后马上定格。"];
-  if (actions.includes("freeze") && track.endsWith("A") && tape[i]==="1") return ["freeze","镜片已对准。趁电闸还拉着，马上定格影像。"];
-  if (actions.includes("lens") && tape.slice(i,i+2)==="11") return ["lens","灯亮了！先校准镜片，下一拍马上定格。"];
-  return ["retry", !tape ? "放映机没电。回同步点，在实验室录下拉闸的动作。" : "第 "+i+" 拍后无法连续完成校准和定格。回同步点，检查录音或出发时间。"];
+  if (track.endsWith("X"))
+    return [
+      "retry",
+      "第 " + i + " 拍同步失败。回同步点后检查第二、三拍，校准后马上定格。",
+    ];
+  if (actions.includes("freeze") && track.endsWith("A") && tape[i] === "1")
+    return ["freeze", "镜片已对准。趁电闸还拉着，马上定格影像。"];
+  if (actions.includes("lens") && tape.slice(i, i + 2) === "11")
+    return ["lens", "灯亮了！先校准镜片，下一拍马上定格。"];
+  return [
+    "retry",
+    !tape
+      ? "放映机没电。回同步点，在实验室录下拉闸的动作。"
+      : "第 " +
+        i +
+        " 拍后无法连续完成校准和定格。回同步点，检查录音或出发时间。",
+  ];
 }
 function echoView(active) {
-  const {rec,track,tape}=state;
-  const beat=rec ? track.length : track.length+1;
-  if (beat>6) return "";
-  const label=rec ? "正在录制" : "过去的我";
-  const move=active?"拉住电闸":(rec?track.at(-1):tape[beat-1])==="0"?"等待":"松开电闸";
-  return `<aside class="echo-view ${active?"powered":""}" aria-live="polite">
+  const { rec, track, tape } = state;
+  const beat = rec ? track.length : track.length + 1;
+  if (beat > 6) return "";
+  const label = rec ? "正在录制" : "过去的我";
+  const move = active
+    ? "拉住电闸"
+    : (rec ? track.at(-1) : tape[beat - 1]) === "0"
+      ? "等待"
+      : "松开电闸";
+  return `<aside class="echo-view ${active ? "powered" : ""}" aria-live="polite">
     <svg viewBox="0 0 124 86" aria-hidden="true">
       <path d="M6 78H118M92 18V5H120" opacity=".45"/>
       <rect x="81" y="18" width="24" height="50" rx="3"/>
       <circle cx="93" cy="27" r="3" class="lamp"/>
       <circle cx="38" cy="21" r="10" fill="currentColor" opacity=".7"/>
       <path d="M18 77L22 46Q38 24 52 46L55 77Z" fill="currentColor" opacity=".28"/>
-      <path d="M48 44L64 ${active?62:46}L77 ${active?56:34}L93 45" stroke-width="5"/>
-    </svg><div><small>${label} · 实验室</small>${beat?"第 "+beat+" 拍　"+move:"准备拉闸"}</div></aside>`;
+      <path d="M48 44L64 ${active ? 62 : 46}L77 ${active ? 56 : 34}L93 45" stroke-width="5"/>
+    </svg><div><small>${label} · 实验室</small>${beat ? "第 " + beat + " 拍　" + move : "准备拉闸"}</div></aside>`;
 }
 function render() {
   const { place, ch, rec, tape, track, end, actions, note } = state;
@@ -318,7 +365,7 @@ function render() {
     platform: ["board", 69, 42],
   }[place];
   let hot = rec ? "hold" : spot[0];
-  const lesson = ["lab","theater"].includes(place) ? firstLesson(state) : null;
+  const lesson = ["lab", "theater"].includes(place) ? firstLesson(state) : null;
   if (lesson) hot = lesson[0];
   if (!actions.includes(hot))
     hot = actions.find((a) => !["wait", "retry"].includes(a));
@@ -362,8 +409,7 @@ function dial(a) {
     if (photo) {
       $("mark").style.opacity = Math.max(0, 1 - diff / 18);
       $("mark").parentElement.style.setProperty("--lamp", x + "%");
-    }
-    else document.querySelector(".lens").style.setProperty("--a", x + "deg");
+    } else document.querySelector(".lens").style.setProperty("--a", x + "deg");
     $("ok").disabled = diff > (photo ? 6 : 0);
     $("val").textContent = photo
       ? $("ok").disabled
@@ -541,14 +587,24 @@ function ui(id) {
     case "settings":
       popup(
         "画面与声音",
-        `<label><input id="sound" type="checkbox" ${settings.sound ? "checked" : ""}> 机关与界面音效</label>
+        `<label>背景音乐 <output id="level">${settings.music ? settings.volume : 0}%</output><input type="range" id="volume" min="0" max="100" value="${settings.music ? settings.volume : 0}"></label>
+      <label><input id="sound" type="checkbox" ${settings.sound ? "checked" : ""}> 机关与界面音效</label>
       <label><input type="checkbox" id="reduce" ${settings.reduce ? "checked" : ""}> 减弱动态效果</label>
       <label>粒子密度 <input type="range" min="0" max="2" value="${settings.quality}" id="quality"></label>` +
           btn("close", "完成"),
       );
+      $("volume").oninput = () => {
+        settings.volume = +$("volume").value;
+        settings.music = settings.volume > 0;
+        $("level").textContent = settings.volume + "%";
+        apply();
+        playScore();
+        save(prefs, settings);
+      };
       $("sheet").onchange = () => {
         if (!$("sound")) return;
         settings = {
+          ...settings,
           sound: $("sound").checked,
           reduce: $("reduce").checked,
           quality: +$("quality").value,
@@ -588,6 +644,13 @@ function showHint() {
 document.addEventListener("click", (e) => {
   const b = e.target.closest("button");
   if (!b || busy) return;
+  if (b.id === "music") {
+    settings.music = !settings.music;
+    if (!settings.volume) settings.volume = 60;
+    apply();
+    save(prefs, settings);
+  }
+  playScore();
   if (b.id === "audio") {
     settings.sound = !settings.sound;
     apply();

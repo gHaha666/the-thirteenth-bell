@@ -464,9 +464,9 @@ pre {
   box-shadow: 0 7px 25px #000a;
 }
 .photo strong {
-  position:absolute;
-  left:73%;
-  transform:translateX(-50%);
+  position: absolute;
+  left: 73%;
+  transform: translateX(-50%);
   font: 32px Georgia;
   background: #100d09aa;
   padding: 5px 14px;
@@ -678,28 +678,120 @@ body.reduced * {
   background: currentColor;
   box-shadow: 0 0 14px currentColor;
 }
-.letter{max-width:min(420px,48vw);border-left:2px solid var(--gold);padding:14px 18px;background:linear-gradient(100deg,#03111bef,#07132192);margin-top:18px}
-.letter p{font:16px/1.7 var(--serif);margin-top:9px}
-.photo::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--lamp) 50%,#ffe2a549 8%,#090804cb 33%);}
-@media(max-width:850px){
- .letter{max-width:100%;margin-top:10px;padding:10px 14px}
- .letter p{font-size:14px;margin-top:4px}
- .scene:has(.letter) .hot{position:static;transform:none;margin-top:12px}
+.letter {
+  max-width: min(420px, 48vw);
+  border-left: 2px solid var(--gold);
+  padding: 14px 18px;
+  background: linear-gradient(100deg, #03111bef, #07132192);
+  margin-top: 18px;
 }
-.echo-view{position:fixed;right:var(--side);top:15vh;display:flex;align-items:center;gap:10px;background:#061522dc;border:1px solid #a5cdcd66;color:#bfd1db;padding:10px 16px;font-size:14px;pointer-events:none}
-.echo-view svg{width:98px;stroke:currentColor;fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
-.echo-view small{display:block;margin-bottom:7px}
-.powered{color:#a9fff1;box-shadow:inset 0 0 34px #53b9ac20}
-.powered .lamp{fill:#ffdb87;filter:drop-shadow(0 0 5px #ffe383)}
-.powered svg{animation:echo-in .45s ease-out}
-@keyframes echo-in{from{opacity:.35;transform:translateY(-4px)}}
-@media(max-width:850px){
-.echo-view{top:42vh;right:50%;transform:translateX(50%);padding:5px 9px;white-space:nowrap;font-size:12px}
-.echo-view svg{width:58px}
-.echo-view small{margin:0}
+.letter p {
+  font: 16px/1.7 var(--serif);
+  margin-top: 9px;
 }
-@media(max-height:740px) and (max-width:850px){
-.echo-view{position:static;transform:none;width:fit-content;margin:9px auto}
-.scene:has(.echo-view) .hot{position:static;transform:none;margin-top:8px}
+.photo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at var(--lamp) 50%,
+    #ffe2a549 8%,
+    #090804cb 33%
+  );
 }
-@media(max-height:650px){.echo-view{position:static;transform:none;width:fit-content;margin:10px 0}}
+@media (max-width: 850px) {
+  .letter {
+    max-width: 100%;
+    margin-top: 10px;
+    padding: 10px 14px;
+  }
+  .letter p {
+    font-size: 14px;
+    margin-top: 4px;
+  }
+  .scene:has(.letter) .hot {
+    position: static;
+    transform: none;
+    margin-top: 12px;
+  }
+}
+.echo-view {
+  position: fixed;
+  right: var(--side);
+  top: 15vh;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #061522dc;
+  border: 1px solid #a5cdcd66;
+  color: #bfd1db;
+  padding: 10px 16px;
+  font-size: 14px;
+  pointer-events: none;
+}
+.echo-view svg {
+  width: 98px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.echo-view small {
+  display: block;
+  margin-bottom: 7px;
+}
+.powered {
+  color: #a9fff1;
+  box-shadow: inset 0 0 34px #53b9ac20;
+}
+.powered .lamp {
+  fill: #ffdb87;
+  filter: drop-shadow(0 0 5px #ffe383);
+}
+.powered svg {
+  animation: echo-in 0.45s ease-out;
+}
+@keyframes echo-in {
+  from {
+    opacity: 0.35;
+    transform: translateY(-4px);
+  }
+}
+@media (max-width: 850px) {
+  .echo-view {
+    top: 42vh;
+    right: 50%;
+    transform: translateX(50%);
+    padding: 5px 9px;
+    white-space: nowrap;
+    font-size: 12px;
+  }
+  .echo-view svg {
+    width: 58px;
+  }
+  .echo-view small {
+    margin: 0;
+  }
+}
+@media (max-height: 740px) and (max-width: 850px) {
+  .echo-view {
+    position: static;
+    transform: none;
+    width: fit-content;
+    margin: 9px auto;
+  }
+  .scene:has(.echo-view) .hot {
+    position: static;
+    transform: none;
+    margin-top: 8px;
+  }
+}
+@media (max-height: 650px) {
+  .echo-view {
+    position: static;
+    transform: none;
+    width: fit-content;
+    margin: 10px 0;
+  }
+}

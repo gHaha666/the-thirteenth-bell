@@ -11,6 +11,7 @@
     <script defer src="night.js"></script>
   </head>
   <body>
+    <audio id="score" loop preload="auto" src="snow.mp3"></audio>
     <div id="scenery" aria-hidden="true"><div id="sky"></div></div>
     <canvas id="dust" aria-hidden="true"></canvas>
     <div class="veil"></div>
@@ -20,6 +21,7 @@
         <div>23:47<small>十二月 · 雪夜</small></div>
       </div>
       <nav>
+        <button id="music" aria-label="切换背景音乐">音乐 · 开</button>
         <button id="audio" aria-label="切换音效">音效 · 开</button
         ><button data-ui="settings">设置</button>
       </nav>

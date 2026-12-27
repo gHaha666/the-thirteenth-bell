@@ -16,6 +16,7 @@ import java.util.Random;
 public final class Night {
     /** 防止通过任意路径访问其他资源。 */
     private static final Map<String, String> TYPES = Map.of(
+            "/snow.mp3", "audio/mpeg",
             "/index.html", "text/html", "/night.js", "text/javascript", "/night.css", "text/css",
             "/campus.png", "image/png", "/rooms.png", "image/png", "/station.png", "image/png");
 
