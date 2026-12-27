@@ -1,0 +1,22 @@
+sequenceDiagram
+    participant M as Main
+    participant G as Game
+    participant P as Parser
+    participant W as CommandWords
+    participant R as 当前 Room
+    M->>G: play()
+    loop 直到 quit
+        G->>P: getCommand()
+        P->>W: isCommand("go")
+        W-->>P: true
+        P-->>G: Command("go","south")
+        G->>G: processCommand → goRoom
+        G->>R: getExit("south")
+        alt 存在出口
+            R-->>G: 实验室
+            G->>G: 更新 currentRoom 并显示描述
+        else 没有出口
+            R-->>G: null
+            G->>G: 保持当前位置
+        end
+    end

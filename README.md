@@ -1,121 +1,91 @@
 # 第十三声铃 · The Thirteenth Bell
 
-23:47，校园的钟停了。你只有六拍时间，得让过去的自己留在实验室拉住电闸，才能在另一间屋子里看清失踪者的脸。
+[**实践报告**](REPORT.md) · [**下载 v2.1.1**](https://github.com/gHaha666/the-thirteenth-bell/releases/download/v2.1.1/bell.jar) · [任务原文](docs/REQUIREMENTS.md) · [开发记录](docs/PLAN.md) · [测试清单](docs/TESTING.md) · [版本变化](CHANGELOG.md)
 
-**[下载 2.0 游戏包](https://github.com/gHaha666/the-thirteenth-bell/releases/download/v2.0.0/bell.jar)** · [图形版实践报告与试玩指南](docs/V2.md) · [迭代设计](docs/Zuul-2.0-迭代设计.md)
+[![测试与文档](https://github.com/gHaha666/the-thirteenth-bell/actions/workflows/test.yml/badge.svg?branch=master)](https://github.com/gHaha666/the-thirteenth-bell/actions/workflows/test.yml)
+[![编码规范](https://github.com/gHaha666/the-thirteenth-bell/actions/workflows/linter.yml/badge.svg?branch=master)](https://github.com/gHaha666/the-thirteenth-bell/actions/workflows/linter.yml)
 
-![雪夜标题画面](docs/images/bell-title.png)
+毕业十年后，有人寄来一张照片。照片上，你旁边的椅子空了。要查清那个人去了哪里，得先想个办法，让自己在两个房间里同时出现。
+
+![第十三声铃，雪夜的校园和停在 23:47 的钟](docs/images/play/bell-title.jpg)
+
+这是软件工程实训任务一的 Java 项目，起点是 [World of Zuul 的六个类](https://github.com/gHaha666/the-thirteenth-bell/tree/9c68839/src/cn/edu/whut/sept/zuul)。**经典模式**保留英文命令，可以检查房间、背包、回退和随机传送。**故事模式**沿用了房间探索的思路，加入三章谜题、六拍回声和三个结局。
+
+| 实验室 · 先留下三拍拉闸动作 | 放映室 · 过去的自己还在供电 |
+|---|---|
+|![录制三拍](docs/images/play/bell-record.jpg)|![第二拍校准镜片](docs/images/play/bell-echo.jpg)|
 
 ## 开始游戏
 
-安装 Java 11 或以上版本，在下载目录运行 `java -jar bell.jar`。浏览器会打开[本机游戏](http://127.0.0.1:18747/)。保留终端窗口，结束时按 Ctrl+C。游戏资源随包提供，运行时无需联网。
+安装 Java 11 或更高版本，下载上方的 `bell.jar`，在下载目录运行 `java -jar bell.jar`。保留终端窗口。浏览器没有自动打开时，手动访问 [本机地址](http://127.0.0.1:18747/)。按 Ctrl+C 停止服务。运行包包含场景和音乐，无需登录或联网。
 
-从源码启动可在 Windows 双击 `play.cmd`，或使用 JDK 执行 `./mvnw package` 后运行 `java -jar target/bell.jar`。首次构建需要下载依赖。
+- **第一次玩**　选择「新的旅程」，照亮毕业照。进实验室后，按提示录制三次拉闸，回卷，再去隔壁。每次操作推进一拍，读提示不用抢时间。首次点击后音乐开始播放。
+- **继续玩**　用同一浏览器选择「继续旅程」。自动存档只保留一个故事进度，开始新旅程会提示覆盖。按 Ctrl+K 搜索动作，Esc 关闭近景。
+- **体验原有命令**　选择「经典模式」，依次输入 `go south`、`take tool kit`、`take book`、`take key`、`items`。背包刚好装满，最后一把钥匙会留在地上。用 `back` 返回校门。
 
-选择「新的旅程」，移动灯光找出票根。点击场景标记或底部操作。遇到机关时，录制一段动作并回卷，再观察两条时间线。进度保存在当前浏览器。「经典模式」可直接体验原有英文命令。
-
-![实验室的两条时间线](docs/images/bell-lab.png)
-
-[![测试与文档](https://github.com/gHaha666/the-thirteenth-bell/actions/workflows/test.yml/badge.svg?branch=master)](https://github.com/gHaha666/the-thirteenth-bell/actions/workflows/test.yml)
-[![代码规范](https://github.com/gHaha666/the-thirteenth-bell/actions/workflows/linter.yml/badge.svg?branch=master)](https://github.com/gHaha666/the-thirteenth-bell/actions/workflows/linter.yml)
-
-[实践报告](REPORT.md) · [开发计划](docs/PLAN.md) · [原版运行记录](docs/baseline.txt)
-
-## 经典文字版导览
-
-从校门出发，拿上工具和书去办公室，或走进实验室南侧的传送室。游戏包含五个普通房间、一个传送入口和九个命令。
-
-|检查内容|入口|
+| 经典模式 · 输入英文命令 | 故事模式 · 发现第一条线索 |
 |---|---|
-|结构与功能|[实践报告](REPORT.md) · [重构类图](docs/diagrams/final.mmd) · [校园地图](docs/diagrams/campus.mmd)|
-|运行效果|[终端回放](docs/campus.cast) · [完整输出](docs/day2-output.txt)|
-|质量与过程|[测试源码](test/cn/edu/whut/sept/zuul) · [任务拆分](docs/PLAN.md) · [合并历史](https://github.com/gHaha666/the-thirteenth-bell/pulls?q=is%3Apr+is%3Amerged) · [版本标签](https://github.com/gHaha666/the-thirteenth-bell/tags)|
+|![浏览器中的经典命令](docs/images/play/bell-classic.jpg)|![让灯光照到相片上的座位号](docs/images/play/bell-photo.jpg)|
 
-## 经典文字版运行
+## 从源码运行
 
-从校门输入 `go south` 到实验室，试试 `take Tool Kit` 和 `take book`。这时背包刚好满载，再取钥匙会被拒绝。去普通房间找一块随机出现的饼干，或者先放下物品。
-
-|命令|作用|
-|---|---|
-|`help`、`quit`|查看命令、退出|
-|`go south`、`back`|按出口移动或逐步回退。实验室南侧通往传送室|
-|`look`、`items`|查看房间，或同时检查地面和背包重量|
-|`take tool kit`、`drop book`、`drop all`|拾取物品，放下一件或全部物品|
-|`eat cookie`|吃掉背包或当前房间的饼干，本局负重上限增加 5 kg|
-
-[固定随机源的试玩输入](docs/day2-input.txt) · [对应输出](docs/day2-output.txt)
-
-在项目根目录使用 JDK 12 或 17，首次运行需联网下载 Maven 和依赖。Windows PowerShell 命令如下，Linux 和 macOS 将 `.\mvnw.cmd` 换成 `./mvnw`。
+使用 JDK 17 可与仓库的自动检查环境保持一致。首次构建会下载依赖。Windows 可双击 `play.cmd`，也可在项目根目录运行下列命令。Linux 和 macOS 用 `./mvnw` 替换 `.\mvnw.cmd`。
 
 ```powershell
 .\mvnw.cmd clean verify checkstyle:check javadoc:javadoc
-java -cp target/classes cn.edu.whut.sept.zuul.Main
+java -jar target/bell.jar
 ```
 
-本地报告入口为 `target/site/jacoco/index.html` 和 `target/reports/apidocs/index.html`。GitHub Actions 的测试任务也会上传报告。
+只运行经典终端时，构建后执行 `java -cp target/classes cn.edu.whut.sept.zuul.Main`。端口 18747 已被旧游戏占用时先关闭旧服务。[v2.1.1 发布包](https://github.com/gHaha666/the-thirteenth-bell/releases/tag/v2.1.1) 已包含存档异常时的启动修复。
 
----
+## 从哪里读代码
 
-## 软件工程实训任务一：代码规范与标注
-
-## 任务目的
-* 理解软件代码规范的重要性
-* 理解代码变化对软件质量带来的影响
-* 掌握基于Git的个人代码版本维护方法
-* 掌握MarkDown文件编写方法
-
-## 任务内容
-* 阅读、理解和标注样例代码
-* 分析和学习代码质量特征、设计方法和编程风格
-* 运用所学方法，对开源代码进行标注
-* 对样例工程进行简单功能扩充和维护
-
-## 任务要求
-1. 阅读和描述样例工程
-    * fork样例工程，并clone到本地仓库；
-    * 在本地开发环境上运行样例工程，理解样例工程的代码逻辑；
-    * 精读样例工程软件代码，描述代码结构及部件组成；
-    * 以UML图描述样例工程的组成及结构图（类及类之间的关系）
-        * 可结合markdown语法和mermaid插件绘制所需图形
-    
-2. 标注样例工程中的代码
-    * 基于javadoc规范标注代码，对包、类、方法、代码片段、参数和语句等代码层次进行注释（可参考Game类的标注样例）；
-    * 注释后的代码提交到本地代码库后，同步推送到远程代码仓库；
-    * 可参考ESLint、github/super-linter等开发插件了解关于代码规范的相关知识；
-    
-3. 扩充和维护样例工程
-    * 对样例代码中的功能设计进行分析，找出若干设计缺陷和改进点，并进行修正或扩充，并集成到工程代码中；
-    * 可借助代码质量分析工具或代码规范检查工具对代码质量进行分析，发现潜在问题；
-    
-    > 提示：样例工程的代码结构存在一些可以改进的功能点，可参考下列说明进行改进：
-    >
-    > 在Game类的processCommand()方法中，当用户输入的命令被辨认出来以后，有一系列的if语句用来分派程序到不同的地方去执行。从面向对象的设计原则来看，这种解决方案不太好，因为每当要加入一个新的命令时，就得在这一堆if语句中再加入一个if分支，最终会导致这个方法的代码膨胀得极其臃肿。如何改进程序中的这个设计，使得命令的处理更模块化，且新命令的加入能更轻松？请描述你的解决思路，并对你的解决方案进行实现和测试。
-
-4. 功能扩充点
-    * 样例工程“world-of-zuul”具备最基本的程序功能，该项目具有极大的扩展空间，各位同学可选择或自行设计系统结构优化或功能扩充需求，完成3项左右的功能扩充实现；
-
-    > 可供参考的结构优化或功能扩充项包括但不限于以下内容：
-    >
-    > 1. 扩展游戏，使得一个房间里可以存放任意数量的物件，每个物件可以有一个描述和一个重量值，玩家进入一个房间后，可以通过“look”命令查看当前房间的信息以及房间内的所有物品信息；
-    > 2. 在游戏中实现一个“back”命令，玩家输入该命令后会把玩家带回上一个房间； 
-    > 3. 在游戏中实现一个更高级的“back”命令，重复使用它就可以逐层回退几个房间，直到把玩家带回到游戏的起点；
-    > 4. 在游戏中增加具有传输功能的房间，每当玩家进入这个房间，就会被随机地传输到另一个房间；
-    > 5. 在游戏中新建一个独立的Player类用来表示玩家，并实现下列功能需求：
-    >    * 一个玩家对象应该保存玩家的姓名等基本信息，也应该保存玩家当前所在的房间；
-    >    * 玩家可以随身携带任意数量的物件，但随身物品的总重量不能操过某个上限值；
-    >    * 在游戏中增加两个新的命令“take”和“drop”，使得玩家可以拾取房间内的指定物品或丢弃身上携带的某件或全部物品，当拾取新的物件时超过了玩家可携带的重量上限，系统应给出提示；
-    >    * 在游戏中增加一个新的命令“items”, 可以打印出当前房间内所有的物件及总重量，以及玩家随身携带的所有物件及总重量；
-    >    * 在某个或某些房间中随机增加一个magic cookie（魔法饼干）物件，并增加一个“eat cookie”命令，如果玩家找到并吃掉魔法饼干，就可以增长玩家的负重能力；
-    > 6. 扩充游戏基本架构，使其支持网络多人游戏模式，具备玩家登陆等功能；
-    > 7. 为单机或网络版游戏增加图形化用户界面，用过可以通过图形化界面执行游戏功能；
-    > 8. 可以为游戏增加数据库功能，用于保存游戏状态和用户设置；
-    > 9. ......
-
-5. 编写测试用例
-    * 针对功能改进和扩充，在项目结构中编写单元测试用例，对代码执行单元测试；
+| 想了解的问题 | 源码入口 | 验证 |
+|---|---|---|
+|新命令如何加入帮助和执行流程|[注册表](src/cn/edu/whut/sept/zuul/command/CommandRegistry.java) · [会话](src/cn/edu/whut/sept/zuul/GameSession.java)|[注册测试](test/cn/edu/whut/sept/zuul/CommandRegistryTest.java)|
+|物品超重时会不会丢失|[玩家](src/cn/edu/whut/sept/zuul/Player.java) · [清单](src/cn/edu/whut/sept/zuul/Inventory.java)|[背包测试](test/cn/edu/whut/sept/zuul/InventoryTest.java)|
+|连续回退会不会又触发传送|[房间](src/cn/edu/whut/sept/zuul/Room.java) · [传送室](src/cn/edu/whut/sept/zuul/TransporterRoom.java)|[移动测试](test/cn/edu/whut/sept/zuul/PlayerTest.java)|
+|过去的自己怎么和现在配合|[故事规则](src/cn/edu/whut/sept/zuul/Story.java) · [界面](web/night.js)|[故事测试](test/cn/edu/whut/sept/zuul/StoryTest.java)|
+|为什么刷新还能继续|[本机服务](src/cn/edu/whut/sept/zuul/Night.java) · [页面入口](web/index.html)|[HTTP 测试](test/cn/edu/whut/sept/zuul/NightHttpTest.java) · [浏览器测试](e2e/story.cjs)|
 
 
-## 任务输出
-1. 以UML图表示的样例工程软件结构；
-2. 在所有源代码文件中完成源代码标注和扩充，并通过git提交到代码库；；
-3. 每位同学在项目根目录下创建一个名称为REPORT.md的文件（与README.md文件同级），以markdown语法格式编写本实训任务的报告，主要包含样例工程的代码结构分析（可以用UML类图及文字进行说明），以及自己改进的功能实现说明；
+```mermaid
+flowchart TB
+    C[终端 Main → Game] --> S[GameSession]
+    UI[浏览器 night.js] <-->|动作和偏好| L[(本地存储)]
+    UI <-->|本机 HTTP| N[Night]
+    N -->|/classic| S
+    N -->|/story| R[Story]
+    N -->|静态文件| W[页面、插画和音乐]
+    S --> P[Parser 与命令表]
+    P --> M[玩家、房间与物品]
+    R --> T[地点、证据、录音、当前轨道和结局]
+```
+
+```text
+src/cn/edu/whut/sept/zuul/   经典模式、故事规则、本机服务和 command 子包
+test/                        JUnit 5 单元与集成测试
+web/                         HTML、CSS、JavaScript、场景与音频
+e2e/                         Chrome 试玩脚本
+config/checkstyle/           Java 源码与测试的规范检查规则
+.github/workflows/           测试、文档与代码规范检查
+docs/                        图、截图、样例运行记录、任务与测试说明
+pom.xml                      Maven 依赖、打包与报告生成
+```
+
+## 开发与验证
+
+| 阶段 | 主要变化 | Java 测试 |
+|---|---|---:|
+|[原版行为基线](https://github.com/gHaha666/the-thirteenth-bell/tree/v0.1-baseline)|记录原有三个命令，补标注与回归用例|10|
+|[文字版](https://github.com/gHaha666/the-thirteenth-bell/tree/v1.0-final)|九个命令、负重、多级回退和传送|53|
+|[雪夜版 v2.1.0](https://github.com/gHaha666/the-thirteenth-bell/releases/tag/v2.1.0)|三章、两条双镜路线、回声提示与配乐|63|
+|[v2.1.1](https://github.com/gHaha666/the-thirteenth-bell/releases/tag/v2.1.1)|补充会话、机关和本机服务测试，修复存档异常时的启动问题|87|
+
+最新本地复测的 Java 行覆盖为 **433/442**，分支覆盖为 **214/223**。浏览器测试单独验证两条路线、三个结局、音量设置和存档恢复。点击上方徽章可查看线上主分支检查，具体统计范围见[测试说明](docs/TESTING.md)。
+
+[样例运行记录](docs/baseline.txt) · [设计图索引](docs/DESIGN.md) · [缺陷记录](docs/BUGS.md) · [合并历史](https://github.com/gHaha666/the-thirteenth-bell/pulls?q=is%3Apr+is%3Amerged) · [含剧透的通关路线](docs/V2.md)
+
+## 项目来源
+
+项目由[课程模板](https://github.com/wutaise/world-of-zuul-1-template)复刻，原始游戏作者为 Michael Kölling 和 David J. Barnes。课程资料为《c7-样例工程结构基本说明》。本作场景插画和循环配乐为本项目生成的资源，界面提示音由 Web Audio 合成。玩法与交互参考见[设计阶段记录](docs/Zuul-2.0-迭代设计.md)。

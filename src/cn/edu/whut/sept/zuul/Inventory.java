@@ -66,6 +66,7 @@ public final class Inventory {
      * @return 是否成功
      */
     boolean moveAllTo(Inventory target) {
+        // 如果边查边移，最后一件重名时，前面的物品已经不在原清单里了。
         if (items.keySet().stream().anyMatch(target.items::containsKey)) {
             return false;
         }

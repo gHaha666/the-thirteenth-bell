@@ -2,9 +2,11 @@ package cn.edu.whut.sept.zuul;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import cn.edu.whut.sept.zuul.command.CommandHandler;
 import cn.edu.whut.sept.zuul.command.CommandRegistry;
 import org.junit.jupiter.api.Test;
 
@@ -20,7 +22,9 @@ class CommandRegistryTest {
 
     @Test
     void duplicateDoesNotReplaceHandler() {
+        CommandHandler original = registry.find("go");
         assertThrows(IllegalArgumentException.class, () -> registry.register("Go", registry.find("help")));
+        assertSame(original, registry.find("go"));
     }
 
     @Test

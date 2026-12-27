@@ -1,0 +1,19 @@
+sequenceDiagram
+    participant U as Game
+    participant S as GameSession
+    participant P as Parser
+    participant R as CommandRegistry
+    participant H as TakeCommand
+    participant A as Player
+    U->>S: step("take Tool Kit")
+    S->>P: parseLine
+    P->>R: find("take")
+    R-->>P: 已登记
+    P-->>S: Command("take", "tool kit")
+    S->>R: find("take")
+    R-->>S: TakeCommand
+    S->>H: execute(command,player,out)
+    H->>A: take("tool kit")
+    A-->>H: 成功或失败提示
+    H-->>S: false，继续游戏
+    S-->>U: 本次命令的输出

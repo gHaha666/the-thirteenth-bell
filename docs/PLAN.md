@@ -1,6 +1,6 @@
 # 校园探险游戏开发记录
 
-## 第二轮迭代
+## 第二轮迭代 · 图形版
 
 |任务|实现与验收|
 |---|---|
@@ -11,7 +11,7 @@
 
 设计稿中的工时为估计。第二章规则随状态机一起实现，未单独发布 v1.4。
 
-## 第一轮迭代
+## 第一轮迭代 · 文字版原计划
 
 [原始版本](https://github.com/gHaha666/the-thirteenth-bell/tree/9c68839) · [实践报告](../REPORT.md) · [合并记录](https://github.com/gHaha666/the-thirteenth-bell/pulls?q=is%3Apr)
 
@@ -75,8 +75,27 @@
 
 从 45 项回归结果出发，先补入口、失败传送、冲突和参数错误，再根据 JaCoCo 未覆盖分支补测注册非法命令名。CI 增加产物存在性检查，防止只显示任务成功却没有可下载的测试或文档结果。
 
-### 最终核对
+### 文字版最终核对
 
 - [测试和工作流 PR](https://github.com/gHaha666/the-thirteenth-bell/pull/19) 合并后，[主分支测试](https://github.com/gHaha666/the-thirteenth-bell/actions/runs/51786899614)和[规范检查](https://github.com/gHaha666/the-thirteenth-bell/actions/runs/51786899571)均通过。53 项测试，分支覆盖 88/88。
 - [任务 #12](https://github.com/gHaha666/the-thirteenth-bell/issues/12) 汇总原始和最终类图、两版地图、终端回放和报告。交付点用 v1.0-final 标记。
-- 各阶段实际合并记录、预计用时和未计时说明见[报告第七章](../REPORT.md#7-个人软件过程)。
+- 计划工时与验收结果见[第九章](../REPORT.md#process)，分支及合并记录见[第十章](../REPORT.md#history)。
+
+## 交互改进与测试复查
+
+[问题 30](https://github.com/gHaha666/the-thirteenth-bell/issues/30) 记录了第一次玩不理解回声和没有音乐的反馈。[PR 31](https://github.com/gHaha666/the-thirteenth-bell/pull/31) 中先实现开场、引导与配乐，随后补上切换场景的定位和回归。发布标签为 [v2.1.0](https://github.com/gHaha666/the-thirteenth-bell/tree/v2.1.0)。
+
+下面是本轮复核的工作量预算。估算按需阅读的源码、应复测的路径及文档工作量拆分。缺少独立计时，因此保留可核验的实际结果，未用提交之间的间隔折算工时。
+
+|工作|预计小时|完成情况与证据|
+|---|---:|---|
+|核对原始行为、分支与版本|1～2|[样例运行](baseline.txt)和[版本表](../CHANGELOG.md)|
+|核对包、接口、关键判断和前端标注|2～3|[标注说明](../REPORT.md#comments)，生成文档并检查代码规范|
+|补测与修复|2～3|[87 条用例](verification/tests.csv)，修复存档异常启动问题|
+|按源码校正设计图|1～2|[11 张图](DESIGN.md)，本地渲染通过|
+|首页与导航|1～2|[首页](../README.md)，区分下载包与源码|
+|正式报告|3～4|[十一章报告](../REPORT.md)，逐项说明用例和设计取舍|
+|缺陷与计划整理|1～2|[问题和回归](BUGS.md)|
+|新目录构建与试玩|1～2|[测试结果](TESTING.md)，核对图、链接及运行步骤|
+
+本轮预算合计 12～20 小时。原始十二项任务的计划合计 22 小时，见前文。本轮成果对应 [v2.1.1](https://github.com/gHaha666/the-thirteenth-bell/tree/v2.1.1)，具体改动见[版本差异](https://github.com/gHaha666/the-thirteenth-bell/compare/v2.1.0...v2.1.1)。

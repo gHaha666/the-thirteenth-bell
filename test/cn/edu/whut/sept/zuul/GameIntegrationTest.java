@@ -55,6 +55,7 @@ class GameIntegrationTest {
     }
 
 
+    /** 种子 2 把饼干放在实验室，使满载、扩容、传送和回退可在一局内复现。 */
     @Test
     void fullBagCanUseGroundCookieThenReturnFromTransport() {
         String script = String.join("\n", "go south", "LOOK", "take Tool Kit", "take book", "take key",
