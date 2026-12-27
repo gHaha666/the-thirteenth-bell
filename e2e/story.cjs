@@ -42,15 +42,37 @@ const assert = require("node:assert/strict");
     await page.waitForTimeout(900);
     await snap("bell-title");
     await ui("classic");
+    await page.waitForFunction(
+      () => document.querySelector("#score").currentTime > 0,
+    );
     await page
       .locator("pre")
       .getByText(/outside/)
       .waitFor();
     await ui("close");
+    const score = page.locator("#score");
+    assert.equal(await score.evaluate((s) => s.loop), true);
+    await page.locator("#music").click();
+    assert.equal(await score.evaluate((s) => s.paused), true);
+    await ui("settings");
+    await page.locator("#volume").fill("35");
+    await page.getByRole("button", { name: "完成" }).click();
+    await page.waitForFunction(() => !document.querySelector("#score").paused);
     await ui("start");
     await end("积雪校门");
+    await page.locator(".letter").waitFor();
+    await snap("bell-letter");
     await dial("photo", "73");
-    await seq("tools record hold hold hold rewind");
+    const next = async (action) =>
+      assert.equal(await page.locator(".hot").getAttribute("data-act"), action);
+    await next("record");
+    await act("theater");
+    await next("retry");
+    await act("retry");
+    await seq("tools record hold hold hold");
+    await next("rewind");
+    await act("rewind");
+    await next("theater");
     await snap("bell-lab");
     await ui("map");
     await page.locator('[aria-current="location"]').waitFor();
@@ -62,8 +84,20 @@ const assert = require("node:assert/strict");
     await page.reload();
     await ui("resume");
     await end("物理实验室");
+    assert.equal(await score.evaluate((s) => s.volume), 0.35);
     await act("theater");
+    await next("lens");
+    const scene = await page.locator("#sky").boundingBox();
+    assert.ok(
+      scene.x <= 0 &&
+        scene.y <= 0 &&
+        scene.x + scene.width >= 1366 &&
+        scene.y + scene.height >= 768,
+    );
+    await page.locator(".echo-view.powered").waitFor();
+    await snap("bell-echo");
     await dial("lens", "135");
+    await next("freeze");
     await act("freeze");
     await end("校园咖啡馆");
     await solve("drawer", "13");
@@ -98,6 +132,7 @@ const assert = require("node:assert/strict");
     await end("积雪校门");
     await dial("photo", "73");
     await seq("record hold hold hold rewind theater");
+    await snap("bell-echo-mobile");
     await dial("lens", "135");
     await act("freeze");
     await seq("record wait wait hold hold rewind");
