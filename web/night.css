@@ -49,7 +49,8 @@ body {
   height: max(104vh, 58.5vw);
   background-image: url(rooms.png);
   background-size: 202% 202%;
-  transform: translate(calc(-50% + var(--x, 0px)), calc(-50% + var(--y, 0px)));
+  /* 切房间时立即居中，只给鼠标带来的小幅位移加过渡。 */
+  translate: -50% -50%;
 }
 [data-place="lab"] {
   background-position: 0 0 !important;
