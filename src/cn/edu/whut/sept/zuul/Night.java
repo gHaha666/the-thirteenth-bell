@@ -30,9 +30,7 @@ public final class Night {
      * @throws IOException 端口占用或浏览器启动失败
      */
     public static void main(String[] args) throws IOException {
-        HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", 18747), 0);
-        server.createContext("/", Night::serve);
-        server.start();
+        start(18747);
         URI uri = URI.create("http://127.0.0.1:18747/");
         System.out.println("The Thirteenth Bell  " + uri + "   Ctrl+C to stop");
         if (args.length == 0 && Desktop.isDesktopSupported()
@@ -42,13 +40,28 @@ public final class Night {
     }
 
     /**
+     * 只监听本机。测试传入 0，让系统分配空闲端口，避免占用正在游戏的窗口。
+     * @param port 监听端口，0 表示由系统选择
+     * @return 已启动的服务，调用方负责在结束时停止
+     * @throws IOException 地址无法绑定时抛出
+     */
+    static HttpServer start(int port) throws IOException {
+        HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", port), 0);
+        server.createContext("/", Night::serve);
+        server.start();
+        return server;
+    }
+
+    /**
      * 每次从操作序列重算，避免标签页之间共享玩家。
-     * @param path 模式
+     * @param path 已由请求处理器确认的 /classic 或 /story
      * @param body 以换行分隔的操作
-     * @return 当前状态
+     * @return 经典模式的终端记录或故事的九行快照
+     * @throws IllegalArgumentException 故事中出现当前不可执行的动作
      */
     static String replay(String path, String body) {
         if (path.equals("/classic")) {
+            // 重放时要抽到相同的饼干位置和传送落点，不能每次按系统时间重新抽取。
             GameSession game = new GameSession(new Random(2));
             StringBuilder text = new StringBuilder(game.location()).append("\n");
             for (String line : body.lines().toArray(String[]::new)) {
@@ -74,8 +87,9 @@ public final class Night {
         try {
             String path = request.getRequestURI().getPath();
             String origin = request.getRequestHeaders().getFirst("Origin");
-            if (!"127.0.0.1:18747".equals(request.getRequestHeaders().getFirst("Host"))
-                    || origin != null && !"http://127.0.0.1:18747".equals(origin)) {
+            String host = "127.0.0.1:" + request.getLocalAddress().getPort();
+            if (!host.equals(request.getRequestHeaders().getFirst("Host"))
+                    || origin != null && !("http://" + host).equals(origin)) {
                 request.sendResponseHeaders(403, -1);
                 return;
             }
@@ -86,6 +100,7 @@ public final class Night {
                     request.sendResponseHeaders(405, -1);
                     return;
                 }
+                // 多读一个字节才能区分恰好 32 KiB 和被截断的记录。
                 byte[] input = request.getRequestBody().readNBytes(32769);
                 if (input.length > 32768) {
                     request.sendResponseHeaders(413, -1);

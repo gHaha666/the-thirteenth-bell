@@ -13,7 +13,7 @@ public final class Story {
     private boolean recording;
     /** 上一次确认的磁带，1 表示维持机关。 */
     private String tape = "";
-    /** 本轮动作，供逐拍复盘。 */
+    /** 本轮轨道。0 等待，1 维持，M 移动，A 对准，X 失败。 */
     private String track = "";
     /** 当前机关是否已对齐。 */
     private boolean aligned;
@@ -162,6 +162,7 @@ public final class Story {
         if (!actions().contains(action)) {
             throw new IllegalArgumentException(action);
         }
+        // 界面从第一拍计数，磁带从下标 0 读取。移动也会占用这一拍。
         int beat = track.length() + 1;
         boolean power = powered(beat - 1);
         switch (action) {
@@ -182,6 +183,7 @@ public final class Story {
                 note = "已撤回最后一拍。";
                 return;
             case "rewind":
+                // 只有确认回卷才替换旧录音。取消重录时仍能用上一条磁带。
                 tape = track;
                 reset();
                 note = "时间回卷。沿着灯光走，另一端由回声接手。";
@@ -254,7 +256,8 @@ public final class Story {
      * @param beat 当前拍
      */
     private void operate(String action, boolean power, int beat) {
-        if (!power || !track.endsWith("A") && aligned) {
+        // 对准后插入等待会打断连续两拍，即使远端一直通电也必须重来。
+        if (!power || (!track.endsWith("A") && aligned)) {
             aligned = false;
             track += "X";
             note = "第 " + beat + " 拍同步中断。请检查回声，连续两拍完成对准和确认。";
@@ -270,8 +273,8 @@ public final class Story {
     }
 
     /**
-     * 输出固定字段的只读快照，动作名均来自枚举表。
-     * @return 分行传输的故事状态
+     * 输出显示端按换行拆分的快照。即使某项为空也保留所在行。
+     * @return 依次为地点、章节、证据、模式、磁带、轨道、结局、可用动作和提示
      */
     public String snapshot() {
         return String.join("\n", room, Integer.toString(chapter()), String.join(",", facts),

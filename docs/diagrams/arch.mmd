@@ -1,0 +1,10 @@
+flowchart TB
+    C[终端 Main → Game] --> S[GameSession]
+    UI[浏览器 night.js] <-->|动作和偏好| L[(本地存储)]
+    UI <-->|本机 HTTP| N[Night]
+    N -->|/classic| S
+    N -->|/story| R[Story]
+    N -->|静态文件| W[页面、插画和音乐]
+    S --> P[Parser 与命令表]
+    P --> M[玩家、房间与物品]
+    R --> T[地点、证据、录音、当前轨道和结局]

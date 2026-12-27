@@ -1,0 +1,22 @@
+classDiagram
+direction LR
+Player *-- Inventory : 背包
+Room *-- Inventory : 地面
+Inventory o-- "0..*" Item : 按名称索引
+Player --> Room : 当前位置
+class Player {
+  -int maxWeight
+  +take(String) String
+  +drop(String) String
+  +eat(String) String
+}
+class Inventory {
+  +find(String) Item
+  +weight() long
+  ~moveAllTo(Inventory) boolean
+}
+class Item {
+  -String name
+  -String description
+  -int weight
+}

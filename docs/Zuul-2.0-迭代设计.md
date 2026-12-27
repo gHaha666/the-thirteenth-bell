@@ -3,7 +3,7 @@
 
 **一句话**　你只有一个人，但每次钟响，上一轮的你会再走一遍。利用这个同伴，在两处同时操作设备，查清一名学生为什么从毕业合照中消失。
 
-起点为 [v1.0-final](https://github.com/gHaha666/the-thirteenth-bell/tree/v1.0-final)。本文是下一阶段的设计提案，工期和指标均为预估，尚未实现。
+起点为 [v1.0-final](https://github.com/gHaha666/the-thirteenth-bell/tree/v1.0-final)。这是当时的设计提案，保留原有工期和目标供对照。已实现内容与实测结果见[实践报告](../REPORT.md)。
 
 ## 01　玩家第一局会经历什么
 

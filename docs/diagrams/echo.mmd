@@ -1,0 +1,17 @@
+stateDiagram-v2
+    [*] --> Ready: 取下票根
+    state "同步点" as Ready
+    state "录制" as Rec
+    state "行动" as Act
+    state "结局" as End
+    Ready --> Rec: 开始录制
+    Rec --> Rec: 维持、等待或撤回
+    Rec --> Ready: 取消并保留旧录音
+    Rec --> Ready: 回卷并换成新录音
+    Ready --> Act: 移动或等待
+    Act --> Act: 推进一拍
+    Act --> Ready: 重试保留录音
+    Act --> Ready: 过关清空录音并换章
+    Act --> End: 第四拍上车或压闸
+    Ready --> End: 写回姓名
+    End --> Ready: 重选结局

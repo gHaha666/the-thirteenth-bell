@@ -19,6 +19,8 @@ let saved = [],
   audio,
   terminal = [],
   generation = 0;
+// 读取存档时就可能需要显示错误提示，计时器要先于第一次 notify 初始化。
+let timer;
 try {
   Object.assign(settings, JSON.parse(localStorage.getItem(prefs)));
   const value = JSON.parse(localStorage.getItem(key));
@@ -33,7 +35,6 @@ function save(k, v) {
     notify("存档失败，请检查浏览器存储");
   }
 }
-let timer;
 function notify(message) {
   $("toast").textContent = message;
   clearTimeout(timer);
@@ -191,6 +192,7 @@ async function request(path, lines) {
   if (!r.ok) throw Error(String(r.status));
   return r.text();
 }
+// 只有服务端接受整段历史后才覆盖存档。离开当前页面后丢弃迟到的响应。
 async function submit(next, action = "") {
   if (busy) return;
   const gen = generation;
@@ -320,6 +322,7 @@ function firstLesson({ place, rec, tape, track, actions }) {
         " 拍后无法连续完成校准和定格。回同步点，检查录音或出发时间。",
   ];
 }
+// 录制时展示刚写入的那一拍，回放时展示下一步将同时发生的动作。
 function echoView(active) {
   const { rec, track, tape } = state;
   const beat = rec ? track.length : track.length + 1;
@@ -393,6 +396,7 @@ function render() {
     .join("")}</div></div>`
   }</section></div>`;
 }
+// 拖动滑块只更新近景，按确认才把一次操作写入历史。
 function dial(a) {
   const photo = a === "photo",
     goal = photo ? 73 : a === "lens" ? 135 : 45;

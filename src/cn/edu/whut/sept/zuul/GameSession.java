@@ -65,6 +65,7 @@ public final class GameSession {
         if (handler == null) {
             return "I don't know what you mean..." + System.lineSeparator();
         }
+        // 处理器仍然写入流。把本步输出收集起来，终端和网页可以各自决定怎样显示。
         ByteArrayOutputStream bytes = new ByteArrayOutputStream();
         try (PrintStream out = new PrintStream(bytes, true, StandardCharsets.UTF_8)) {
             closed = handler.execute(command, player, out);

@@ -102,6 +102,7 @@ class InventoryTest {
         assertSame(key, lab.items().find("key"));
     }
 
+    /** 即使仅有一件物品重名，整个背包也要留在原处。 */
     @Test
     void dropAllChecksConflictsBeforeMovingAnything() {
         player.take("book");
